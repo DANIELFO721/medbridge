@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedBRIDGE | קופסת תרופות שבועית חכמה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#142c29;font:1.1rem/1.65 Arial,sans-serif}a{color:inherit}header,section,footer{padding:clamp(24px,6vw,90px)}header{padding-block:18px;display:flex;justify-content:space-between;gap:16px;background:#102421;color:white}header b{letter-spacing:.08em}h1,h2,h3,p{margin:0 0 1rem}h1{font-size:clamp(2.6rem,6vw,6rem);line-height:1.05}h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1.12}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;background:#102421;color:#fff;min-height:75vh}.tag{color:#a9e0c8;font-size:.92rem}.button,button{display:inline-block;background:#bdebd5;color:#102421;border:0;border-radius:100px;padding:.75rem 1.25rem;font:inherit;font-weight:bold;text-decoration:none;cursor:pointer}.scene{perspective:900px;position:relative;padding:14% 4% 24%;background:radial-gradient(ellipse,#496f63,transparent 70%)}.box{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px;background:linear-gradient(130deg,#fff,#89a69d);border-radius:20px;box-shadow:0 20px 0 #66847a,0 44px 40px #0008;transform:rotateX(24deg) rotateZ(-6deg);animation:reveal 1.5s both}.drawer{border-radius:8px;background:#e7eee9;color:#182d29;text-align:center;padding:16px 0;font-size:clamp(.62rem,1.4vw,1rem);min-width:0}.open{background:#c6f1d9;transform:translateY(28%);animation:open 2s both}.slots{display:block;font-size:.7em;border-top:1px solid #456;padding-top:4px}.phone{position:absolute;bottom:5%;left:0;background:#fff3e0;color:#172d28;padding:12px 18px;border:5px solid #314944;border-radius:18px;box-shadow:0 12px 30px #0005;animation:note 2.6s both}.phone small{display:block}@keyframes reveal{from{opacity:.4;transform:rotateX(42deg) rotateZ(-12deg) translateY(20px)}}@keyframes open{0%,55%{transform:translateY(0);background:#e7eee9}}@keyframes note{0%,65%{opacity:0;transform:translateY(16px)}}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border-radius:20px;padding:24px}.num{color:#39745d;font-weight:bold}.partners{background:#dceae2}.story{background:#fae9d6}.contact{background:#102421;color:white}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}form{max-width:620px;display:grid;gap:12px}label{display:grid;gap:4px}input,select,textarea{font:inherit;padding:8px;border:1px solid #688178;border-radius:8px;min-width:0;width:100%}output{display:block;font-weight:bold;margin-top:12px}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}:focus-visible{outline:3px solid #df8925;outline-offset:4px}footer{padding-block:20px}@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{min-height:auto}.scene{max-width:520px;width:100%;margin:auto}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.try-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:28px;align-items:center}.try-scene{height:420px;position:relative;min-width:0;background:radial-gradient(ellipse,#dce8dd90,transparent 70%)}.try-scene canvas{display:block;touch-action:pan-y;cursor:grab;max-width:100%}.try-scene .model-caption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;color:#425a50}.try-angle{display:block;margin:20px 12px 0}.try-angle input{width:100%;accent-color:#264d40}.try-panel{padding:24px;background:#fffdf8;border:1px solid #d6dfd3;border-radius:18px}.try-panel h4{margin:0 0 10px;font-size:15px}.try-days,.try-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}.try-panel button{padding:10px 13px;border:1px solid #b9cbbd;background:#f4f7ef;color:#264737;font:inherit;font-size:13px;cursor:pointer}.try-panel button[aria-pressed=true],#try-open{background:#264d40;color:white}.try-update{padding:18px;background:#edf3e9;border-radius:12px;margin:0 0 18px;min-height:130px}.try-update output{display:block;margin-top:12px;font-size:17px;line-height:1.6}.try-update small,.try-update p,.try-note{font-size:12px;color:#526459}.try-note{margin-top:24px}.model-demo{padding:28px;background:#f8f8ef;border-color:#c6d5c6}.try-panel button:focus-visible{outline:3px solid #ab7847;outline-offset:3px}@media(max-width:760px){.try-layout{grid-template-columns:1fr;gap:22px}.try-scene{height:280px}.model-demo{padding:16px}.try-panel{padding:18px}}
+/* Keep controls anchored to the model in both writing directions. */
+.hero .scene .model-toolbar{inset-inline:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:95%;bottom:68px}
+.hero .scene .model-caption{inset-inline:auto;left:50%;right:auto;transform:translateX(-50%);bottom:39px}
+html[dir=rtl] .hero .scene .model-toolbar{bottom:94px}
+html[dir=rtl] .hero .scene .model-caption{bottom:65px}
+@media(max-width:760px){.hero .scene .model-toolbar,html[dir=rtl] .hero .scene .model-toolbar{bottom:63px}.hero .scene .model-caption,html[dir=rtl] .hero .scene .model-caption{bottom:35px}}
+.try-scene .model-caption{inset-inline:auto;left:50%;right:auto;width:auto;max-width:100%;font-size:11px}
+.model-demo>.try-days{justify-content:center;gap:8px;margin:24px 0 0}.model-demo>.try-days button{min-width:75px;border:1px solid #bccdbc;background:#fffdf8;color:#264d40;padding:12px 18px;font:inherit;font-size:15px;cursor:pointer}.model-demo>.try-days button[aria-pressed=true]{background:#264d40;color:#fff}.try-scene{height:510px;max-width:1100px;margin:auto}.try-scene canvas{cursor:default}.try-simple-controls{display:flex;flex-direction:column;align-items:center;gap:14px;margin:8px 0 0}.try-simple-controls #try-open{font:inherit;font-size:17px;border:0;border-radius:30px;padding:14px 30px;cursor:pointer}.try-simple-controls output{font-size:15px;color:#42604d;text-align:center;min-height:24px}.model-demo>.try-note{text-align:center;margin-bottom:0}.model-demo button:focus-visible{outline:3px solid #aa7946;outline-offset:3px}@media(max-width:760px){.try-scene{height:320px;width:calc(100% + 24px);margin-inline:-12px}.model-demo>.try-days{gap:6px}.model-demo>.try-days button{min-width:60px;padding:10px 11px;font-size:13px}.try-simple-controls output{font-size:13px}}
+.try-scene canvas{cursor:grab;touch-action:pan-y}.try-scene canvas:active{cursor:grabbing}</style>
+<style>
+body{background:#fffaf2;color:#183631;font-family:"Aptos","Segoe UI",Arial,sans-serif}
+h1,h2{font-family:Georgia,"David Libre","Times New Roman",serif;font-weight:500}
+:lang(he) h1,:lang(he) h2{font-family:"David","Segoe UI",Arial,sans-serif}
+header{background:#fffdf8;color:#183631;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e1eae1}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button,#language{padding:.42rem .85rem;background:#edf4ed}
+nav button[aria-pressed=true]{background:#226456;color:white}
+main>section[hidden]{display:none}.hero{background:#edf5ef;color:#183631;min-height:0}
+main>section{padding:clamp(22px,4vw,64px);min-height:62vh}
+.tag{color:#226456}.contact{background:#e1efe8;color:#183631}
+.scene{padding:0 5% 22%;background:radial-gradient(ellipse at bottom,#bedfd0,transparent 70%)}
+.people{width:100%;height:clamp(135px,23vw,300px);object-fit:cover;object-position:center top;display:block;border-radius:28px;margin-bottom:-12px}
+.box{position:relative}.drawer{padding-inline:2px;overflow-wrap:anywhere}.phone{bottom:2%}
+.button,button{background:#c4e9d8}footer{background:#fffdf8}
+h1,h2,h3{font-weight:800}.hero{background:linear-gradient(130deg,#f3eaff,#eef7f0)}
+nav button,#language,.button,button{background:#e9d9ff}
+nav button[aria-pressed=true]{background:#61458b}
+.partners,.investors{background:#f3ebff}.num{color:#61458b}
+.illustration{width:100%;height:130px;display:block;margin-bottom:16px;border-radius:16px;background:#f2e9fc}
+.metric{display:block;color:#523479;font-size:clamp(1.8rem,4vw,3.1rem);line-height:1.2;font-weight:800}
+.investors .grid{margin-block:24px}
+.hero{background:linear-gradient(125deg,#fffaf2,#f3e8d9)}
+.hero .button{background:#e0eee5;border:1px solid #547768}
+.scene{background:radial-gradient(ellipse at bottom,#e0ccb4,transparent 72%)}
+.people{border:1px solid #ddcab4}
+.box{gap:3px;padding:10px 12px;background:linear-gradient(145deg,#fffdfa,#e2d8cd);border:1px solid #a69888;border-radius:24px;box-shadow:0 13px 0 #c8b9a8,0 14px 0 1px #a69888,0 33px 28px #49382342}
+.drawer{position:relative;background:linear-gradient(#fffdf9,#e9e1d7);border:1px solid #ac9e90;border-radius:9px;color:#463b32;box-shadow:0 2px 0 #cbbeb0}
+.drawer.open{background:#e9e1d7;transform:none;animation:none}
+.drawer.open::before{content:"";position:absolute;inset:0 0 auto;height:72%;border:1px solid #a69888;border-radius:8px;background:linear-gradient(160deg,#fffcf7,#e8ddd1);transform-origin:top;transform:translateY(-80%) skewX(-12deg);animation:lift-lid 1.8s both}
+.slots{border-top-color:#a69888}
+.phone{border-color:#65584c;background:#fffaf2;box-shadow:0 8px 24px #49382335}
+.hero .box{display:none}
+.product-photo{position:relative;display:block;width:86%;height:auto;margin:-4% auto 0;border:1px solid #bcae9f;border-radius:22px;background:#f5e8dc;box-shadow:0 15px 28px #49382325;animation:photo-reveal 1.4s both}
+.hero .scene{padding-bottom:12%}
+@keyframes photo-reveal{from{opacity:.45;transform:translateY(14px)}}
+.model-demo{margin-block:24px;padding:16px;background:#fcf8f2;border:1px solid #cbbcae;border-radius:20px}
+.model-stage{height:clamp(165px,26vw,270px);display:grid;place-items:center;perspective:760px;background:radial-gradient(ellipse,#e9dbca,transparent 70%)}
+.model-case{--angle:-22deg;--depth:clamp(78px,12vw,118px);width:min(78%,440px);height:var(--depth);position:relative;transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(var(--angle));direction:ltr}
+.model-face{position:absolute;border:1px solid #9e9080;background:#e7dacb;backface-visibility:hidden}
+.model-front,.model-back{width:100%;height:32px;top:100%;border-radius:0 0 13px 13px;transform-origin:top;transform:rotateX(-90deg);display:grid;place-items:center}
+.model-back{top:auto;bottom:100%;transform-origin:bottom;transform:rotateX(90deg) rotateY(180deg)}
+.model-side{width:32px;height:100%;left:100%;border-radius:0 10px 10px 0;transform-origin:left;transform:rotateY(90deg)}
+.model-side+.model-side{left:auto;right:100%;transform-origin:right;transform:rotateY(-90deg)}
+.model-top{inset:0;border-radius:14px;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:5px;background:#d9cabb;transform-style:preserve-3d}
+.model-cell{position:relative;border:1px solid #a89989;border-radius:8px;background:#c9bcaf;transform-style:preserve-3d}
+.model-lid{position:absolute;inset:0;background:linear-gradient(135deg,#fffdfa,#e8ddd1);border:1px solid #a89989;border-radius:7px;transform-origin:top;box-shadow:0 2px 2px #58473535}
+.model-case[data-open=true] .model-cell:nth-child(4) .model-lid{transform:rotateX(108deg)}
+.model-tablet{display:block;width:45%;height:16%;margin:20% auto 0;border-radius:50%;background:#fff9eb;border:1px solid #998570}.model-tablet+.model-tablet{background:#f0c994}
+.model-mark{width:14px;height:7px;border:1px solid #766655;border-radius:5px;transform:rotate(-35deg)}
+.model-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.model-controls label{flex:1;min-width:160px}.model-controls input{padding:0}
+.card{border-radius:0;outline:0;border:1px solid #c9b9d7;box-shadow:none}
+.partners .card{border-radius:24px}
+.card .illustration{border-radius:0}
+.button,button,nav button,#language{border-radius:8px}
+.grid{gap:12px}.investors .card{border-block-start:3px solid #61458b}
+@media(min-width:761px){main>section:not(.hero)>.grid{grid-template-columns:1.18fr 1fr 1fr}.investors>.grid:not(#scenario){grid-template-columns:1fr 1fr 1.2fr}}
+.card,.handset{outline:1px solid #d7c9e1;outline-offset:-1px}
+@keyframes lift-lid{0%,42%{transform:translateY(0) skewX(0)}}
+@media(prefers-reduced-motion:reduce){.drawer.open::before{animation:none}}
+.demo-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.handset{max-width:350px;width:100%;margin:auto;border:9px solid #46355d;border-radius:32px;background:#fbf7ff;padding:20px;box-shadow:0 14px 36px #39204c30}.handset output{background:#eadbff;padding:12px;border-radius:12px}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls button[aria-pressed=true]{background:#61458b;color:white}.product-details{margin-top:22px}.demo-layout svg{height:155px}@media(max-width:760px){.demo-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{gap:1rem}h1{font-size:clamp(2.1rem,9vw,3.7rem)}.people{height:150px}.scene{padding-bottom:18%}main>section{min-height:0}}
+</style>
+<style>.business-model{border-inline-start:3px solid #61458b;padding:16px;background:#fffaf2}.financial-presets{margin-top:24px}.financial-presets button[aria-pressed=true]{background:#61458b;color:white}.financial-assumptions{background:#fffaf2;padding:20px}.investors .metric{font-size:clamp(1.6rem,3vw,2.7rem)}.investors .card{min-width:0;overflow-wrap:anywhere}</style>
+<style>
+/* iPhone-style application preview */
+.handset{position:relative;width:min(100%,360px);max-width:360px;padding:0;border:6px solid #343438;border-radius:52px;outline:1px solid #aaa8ad;outline-offset:0;background:#101114;box-shadow:0 0 0 2px #18191c,0 28px 55px -18px #30253f60;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.handset::before,.handset::after{content:"";position:absolute;width:3px;background:#56565b;border-radius:3px}.handset::before{left:-9px;top:110px;height:54px;box-shadow:0 68px 0 #56565b}.handset::after{right:-9px;top:168px;height:76px}
+.iphone-screen{position:relative;min-height:660px;border:5px solid #101114;border-radius:46px;overflow:hidden;background:linear-gradient(155deg,#f6f2fc,#f8f9fc 55%,#eee9f5);display:flex;flex-direction:column}
+.iphone-status{position:relative;direction:ltr;height:55px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:4px 23px 0;color:#17171c;font-size:13px;font-weight:700;line-height:1}
+.iphone-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:100px;height:29px;background:#08090b;border-radius:24px}.iphone-island::after{content:"";position:absolute;right:10px;top:9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#243652,#0d1421 55%,#16171b 60%)}
+.iphone-indicators{display:flex;align-items:center;gap:6px}.iphone-signal{width:15px;height:11px;background:linear-gradient(#17171c,#17171c) 0 100%/3px 4px no-repeat,linear-gradient(#17171c,#17171c) 4px 100%/3px 6px no-repeat,linear-gradient(#17171c,#17171c) 8px 100%/3px 9px no-repeat,linear-gradient(#17171c,#17171c) 12px 100%/3px 11px no-repeat}
+.iphone-battery{width:22px;height:11px;border:1px solid #6e6e73;border-radius:3px;padding:1px;position:relative}.iphone-battery::before{content:"";display:block;background:#17171c;width:85%;height:100%;border-radius:1px}.iphone-battery::after{content:"";position:absolute;width:2px;height:4px;background:#6e6e73;right:-4px;top:2px;border-radius:1px}
+.iphone-content{padding:20px 19px 28px;flex:1;min-width:0}.app-brand{display:flex;align-items:center;gap:9px;margin-bottom:22px;color:#6e5d82;font-size:12px;font-weight:700;letter-spacing:.04em}.app-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#655087;color:#fff;font-size:23px;line-height:1;box-shadow:0 4px 8px #61458b22}
+.handset h3{font-size:27px;letter-spacing:-.035em;line-height:1.2;margin-bottom:8px;color:#292135}.handset #demo-date{font-size:13px;color:#80758d;margin-bottom:24px}
+.handset output{position:relative;margin:0 0 22px;padding:48px 16px 20px;background:#fff;border:1px solid #e5dcec;border-radius:21px;font-size:16px;line-height:1.6;color:#4e386a;box-shadow:0 7px 22px #53377909;overflow-wrap:anywhere}.handset output::before{content:"";position:absolute;inset-inline-start:17px;top:17px;width:21px;height:21px;border-radius:50%;background:#e5dbf2;box-shadow:inset 0 0 0 6px #8062a6}
+.handset[data-state="1"] output{background:#fff9ed;border-color:#eddbb5;color:#805a24}.handset[data-state="1"] output::before{background:#fae9c9;box-shadow:inset 0 0 0 6px #c59440}
+.handset details{background:#ffffffb8;border:1px solid #e8e2ed;border-radius:17px;padding:14px;margin-top:12px;font-size:13px;line-height:1.6}.handset summary{font-size:13px;color:#50415f}.handset details p{color:#82758f;margin:12px 0 0;padding-top:12px;border-top:1px solid #eee8f3}.handset #demo-history{border-inline-start:2px solid #c6b3dc;padding-inline-start:12px}
+.iphone-home{height:29px;display:grid;place-items:center;flex-shrink:0}.iphone-home::after{content:"";width:112px;height:5px;border-radius:8px;background:#242128}
+@media(max-width:380px){.iphone-content{padding-inline:15px}.iphone-status{padding-inline:17px}.iphone-island{width:88px}.iphone-screen{min-height:640px}.handset h3{font-size:24px}}
+</style>
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 88% 14%,#e7bda16b,transparent 48%),radial-gradient(ellipse at 76% 78%,#a5c7b3a1,transparent 48%),radial-gradient(ellipse at 43% 100%,#d4c6d880,transparent 46%),linear-gradient(125deg,#fffaf2 12%,#f1e7d9 63%,#e3e8da)}
+.hero::before{content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 22%,#fff9e5b3 0%,transparent 32%),radial-gradient(ellipse at 95% 52%,#eac5af7a,transparent 36%),radial-gradient(ellipse at 55% 72%,#fdf9ecb0,transparent 25%);filter:blur(34px)}
+.hero .scene.has-3d{min-height:580px;height:clamp(580px,48vw,740px);padding:0;isolation:isolate;background:none}
+.hero .scene.has-3d>.product-photo,.hero .scene.has-3d>.phone{display:none}
+.hero .scene.has-3d>.people{display:block;position:absolute;inset:0 0 auto;width:100%;height:77%;margin:0;object-fit:contain;object-position:center bottom;border:0;border-radius:0;mask-image:linear-gradient(to bottom,#000 0%,#000 51%,#000d 66%,#0006 82%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 51%,#000d 66%,#0006 82%,transparent 100%);filter:saturate(.84) contrast(.95);pointer-events:none;z-index:0}
+.hero .scene.has-3d::before{content:"";position:absolute;inset:15% -18% -8%;background:radial-gradient(ellipse at 66% 25%,#ffe4cb80,transparent 45%),radial-gradient(ellipse at 40% 70%,#c5dac9c9,transparent 52%);filter:blur(26px);pointer-events:none;z-index:-1}
+.hero .scene.has-3d::after{content:"";position:absolute;inset:47% -24% -8%;background:radial-gradient(ellipse at 35% 42%,#f6ecdfb3,transparent 58%),radial-gradient(ellipse at 82% 60%,#e9d4c18c,transparent 60%);filter:blur(20px);z-index:1;pointer-events:none}
+.hero .scene canvas{position:absolute;inset:35% -6% auto;width:112%;height:65%;display:block;touch-action:pan-y;z-index:2}
+.hero>div:first-child{position:relative;z-index:3}
+.model-caption{position:absolute;bottom:8px;inset-inline-start:12px;font-size:.73rem;color:#53665c;pointer-events:none;z-index:3}
+.model-toggle{position:absolute;top:52%;inset-inline-end:0;font-size:.8rem;padding:8px 16px;background:#fffaf2b8;border:1px solid #78938255;box-shadow:0 6px 24px #3956490a;color:#274b3c;backdrop-filter:blur(12px);z-index:3}
+@media(max-width:760px){.hero .scene.has-3d{min-height:490px;height:530px}.model-caption{bottom:4px;font-size:.68rem}.model-toggle{top:50%}.hero .scene.has-3d::after{inset-inline:-15vw}}
+</style>
+<style>
+/* Version 06: a product-led, editorial first screen. */
+header{position:relative;z-index:5;background:#dce5de;color:#243e36;border-bottom:1px solid #29483b22;padding:20px 5vw}header b{font-size:21px;letter-spacing:.06em}nav button,#language{background:transparent;border-radius:30px;font-size:13px}nav button[aria-pressed=true]{background:#294b40;color:#fff}
+main>.hero{display:block;position:relative;min-height:790px;height:calc(100svh - 84px);max-height:1080px;padding:42px 5vw 28px;background:radial-gradient(ellipse at 85% 65%,#f4debd80,transparent 45%),radial-gradient(ellipse at 12% 55%,#f6f3df90,transparent 45%),linear-gradient(135deg,#dce5de,#b9cec3 65%,#e7e4d3);color:#223f36}
+.hero::before{inset:0;background:radial-gradient(ellipse at 65% 42%,#fff9df66,transparent 45%);filter:none}.hero>div:first-child{position:relative;z-index:3;pointer-events:none}.hero .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;color:#506b5f}
+.hero h1{max-width:100%;font:400 clamp(56px,6.6vw,108px)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:0;text-align:center;text-wrap:balance}.hero>div:first-child>p:not(.tag){position:absolute;top:clamp(200px,23vw,350px);width:245px;font-size:14px;line-height:1.8;color:#466155}.hero>div:first-child>.button{position:absolute;top:clamp(350px,36vw,500px);background:#315647;color:#fff;border:0;border-radius:3px;font-size:13px;padding:15px 24px;pointer-events:auto}
+.hero .scene.has-3d{position:absolute;inset:140px 0 28px 22%;width:auto;height:auto;min-height:0;background:none}.hero .scene.has-3d>.people{display:none}.hero .scene.has-3d::before{inset:17% 12%;border:1px solid #fff9;border-radius:50%;background:none;filter:none;z-index:0}.hero .scene.has-3d::after{display:none}.hero .scene canvas{inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.hero .scene canvas:active{cursor:grabbing}.model-caption{bottom:12px;left:50%;inset-inline-start:auto;transform:translateX(-50%);white-space:nowrap;font-size:11px;letter-spacing:.04em}.model-toggle{top:auto;bottom:46px;right:24px;inset-inline-end:24px;border-radius:30px;font-size:11px;background:#f8f8ea90}
+html[dir=rtl] .hero .scene.has-3d{inset:140px 22% 28px 0}html[dir=rtl] .hero h1{font-family:'David','Times New Roman',serif;letter-spacing:-.04em;font-size:clamp(56px,6.2vw,96px)}
+@media(max-width:760px){header{padding:14px 5vw;gap:10px}header b{font-size:18px}nav{order:3;width:100%;justify-content:center;gap:1px}nav button{font-size:11px;padding:6px 8px}main>.hero{min-height:760px;height:calc(100svh - 115px);padding-top:30px}.hero h1,html[dir=rtl] .hero h1{font-size:clamp(45px,10vw,70px);line-height:1.05}.hero .tag{text-align:center;font-size:9px}.hero .scene.has-3d,html[dir=rtl] .hero .scene.has-3d{inset:190px -8% 250px;min-height:0;height:auto}.hero>div:first-child>p:not(.tag){top:500px;left:0;right:0;width:auto;text-align:center;max-width:440px;margin:auto;font-size:13px}.hero>div:first-child>.button{top:610px;left:50%;transform:translateX(-50%);white-space:nowrap}.model-toggle{right:12%;bottom:42px}.model-caption{bottom:15px;font-size:10px}}
+</style>
+<style>
+/* Version 07: natural content flow, family warmth and product exploration. */
+main>.hero{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:24px 32px;align-items:stretch;height:auto;max-height:none;min-height:calc(100svh - 82px);padding:38px 5vw 36px;background:radial-gradient(ellipse at 13% 75%,#e9bfa773,transparent 48%),radial-gradient(ellipse at 80% 30%,#e1eadc,transparent 60%),linear-gradient(120deg,#f4ece0,#d1ded1)}
+.hero>div:first-child{grid-column:1/-1;pointer-events:auto}.hero .tag{text-align:center}.hero h1,html[dir=rtl] .hero h1{font-size:clamp(48px,5.8vw,88px);line-height:1.06;max-width:1320px;margin:auto;letter-spacing:-.045em}
+.hero-family{position:relative;align-self:center;min-width:0;z-index:3}.family-moment{position:relative;margin:12px 0 24px}.family-moment img{display:block;width:min(100%,340px);height:220px;object-fit:contain;object-position:center bottom;margin:auto;mask-image:linear-gradient(#000 80%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent)}.family-message{display:block;font-family:Georgia,'David',serif;font-size:23px;line-height:1.2;text-align:center;color:#704b36;max-width:300px;margin:-4px auto 0}.family-copy{max-width:360px;margin:auto}.family-copy p{position:static;width:auto;font-size:14px;line-height:1.8;color:#4b6055;margin:0 0 20px}.family-copy .button{display:inline-block;position:static;transform:none;white-space:normal;background:#315647;color:#fff;border:0;border-radius:5px;font-size:13px;padding:14px 20px;line-height:1.5}
+.hero .scene.has-3d,html[dir=rtl] .hero .scene.has-3d{position:relative;inset:auto;width:100%;height:540px;min-height:0;max-width:none;margin:0;align-self:center}.hero .scene.has-3d::before{inset:10% 5% 18%;border-color:#fff9}.hero .scene canvas{inset:0 0 85px;height:calc(100% - 85px)}
+.model-toolbar{position:absolute;bottom:35px;left:0;right:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.model-toolbar button,.model-toolbar .model-toggle{position:static;inset:auto;transform:none;font-size:12px;border:1px solid #728f7655;background:#fffaf0cc;color:#294a3a;border-radius:30px;padding:10px 16px;box-shadow:none;backdrop-filter:blur(12px)}.model-toolbar .drawer-toggle{background:#315647;color:white}.model-caption{bottom:5px;font-size:11px;max-width:100%;white-space:normal;text-align:center;width:100%}
+@media(max-width:760px){main>.hero{display:flex;flex-direction:column;padding:28px 6vw 34px;gap:20px;min-height:0;height:auto}.hero h1,html[dir=rtl] .hero h1{font-size:clamp(42px,10vw,64px)}.hero .scene.has-3d,html[dir=rtl] .hero .scene.has-3d{order:2;height:365px;min-height:0;width:calc(100% + 6vw);margin-inline:-3vw}.hero-family{order:3;width:100%;display:grid;grid-template-columns:1fr;gap:10px}.family-moment{margin:0 0 12px}.family-moment img{height:200px}.family-copy{text-align:center}.model-toolbar{bottom:38px;gap:6px}.model-toolbar button,.model-toolbar .model-toggle{padding:9px 12px;font-size:11px}.model-caption{font-size:10px;bottom:9px}.hero .tag{line-height:1.8;letter-spacing:.13em}}
+</style><style>
+/* Version 08: one shared scene, with the family behind the product. */
+main>.hero{display:block;position:relative;isolation:isolate;min-height:860px;padding:60px 6vw 70px;background:radial-gradient(ellipse at 90% 25%,#f8debe99,transparent 52%),radial-gradient(ellipse at 65% 95%,#a6bba78c,transparent 50%),linear-gradient(120deg,#f5eee2 0%,#ece7d8 48%,#d5decb 100%)}
+.hero>div:first-child{position:relative;width:61%;z-index:3}.hero .tag{text-align:start;letter-spacing:.14em;margin-bottom:22px}.hero h1,html[dir=rtl] .hero h1{text-align:start;font-size:clamp(54px,5.7vw,91px);line-height:1.06;letter-spacing:-.045em;max-width:none;margin:0;text-wrap:balance}
+.hero>.family-moment{position:absolute;inset:24px -3% auto auto;width:53%;height:650px;margin:0;z-index:0;pointer-events:none}.hero>.family-moment::before{content:'';position:absolute;inset:8% 0 0 -10%;background:radial-gradient(ellipse,#e5bb9399,transparent 65%);filter:blur(30px)}.hero>.family-moment img{position:relative;width:100%;max-width:none;height:100%;object-fit:contain;object-position:center top;filter:saturate(.83) sepia(.07);mask-image:linear-gradient(to bottom,#000 0%,#000 56%,#000b 72%,transparent 98%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 56%,#000b 72%,transparent 98%)}
+.hero-family{position:relative;width:29%;max-width:360px;z-index:4;margin-top:38px}.family-copy{margin:0;max-width:none}.family-message{font-size:23px;line-height:1.3;text-align:start;margin:0 0 16px;color:#826047;max-width:none}.family-copy p{font-size:14px;line-height:1.85;margin:0 0 24px}.family-copy .button{border-radius:50px;padding:14px 23px}
+.hero .scene.has-3d,html[dir=rtl] .hero .scene.has-3d{position:absolute;inset:340px -1% auto 30%;width:auto;height:500px;align-self:stretch;margin:0;z-index:2;min-height:0}.hero .scene.has-3d::before{display:none}.hero .scene canvas{inset:0 0 85px}.model-toolbar{bottom:33px}.model-caption{bottom:5px}
+html[dir=rtl] .hero>.family-moment{inset:24px auto auto -3%}html[dir=rtl] .hero .scene.has-3d{inset:340px 30% auto -1%}
+@media(min-width:1600px){main>.hero{min-height:930px}.hero>.family-moment,html[dir=rtl] .hero>.family-moment{height:740px}.hero .scene.has-3d,html[dir=rtl] .hero .scene.has-3d{top:390px}}
+@media(max-width:1000px) and (min-width:761px){.hero>div:first-child{width:65%}.hero h1,html[dir=rtl] .hero h1{font-size:60px}.hero>.family-moment{width:52%;top:100px}.hero-family{width:34%}.hero .scene.has-3d,html[dir=rtl] .hero .scene.has-3d{top:400px}}
+@media(max-width:760px){main>.hero{display:flex;flex-direction:column;padding:35px 6vw 35px;min-height:0;gap:0}.hero>div:first-child{width:100%;order:0;z-index:3}.hero h1,html[dir=rtl] .hero h1{font-size:clamp(43px,10.7vw,65px);line-height:1.07;text-align:start}.hero .tag{font-size:9px;line-height:1.7;margin-bottom:18px}.hero>.family-moment,html[dir=rtl] .hero>.family-moment{position:relative;inset:auto;order:1;width:110%;height:350px;align-self:center;margin:15px -5% 0}.hero>.family-moment img{object-position:center top;mask-image:linear-gradient(#000 55%,transparent 100%);-webkit-mask-image:linear-gradient(#000 55%,transparent 100%)}.hero .scene.has-3d,html[dir=rtl] .hero .scene.has-3d{position:relative;inset:auto;order:2;z-index:2;width:calc(100% + 12vw);height:325px;margin:-140px -6vw 0}.hero-family{display:block;order:3;width:100%;max-width:440px;margin:22px auto 0}.family-message,.family-copy{text-align:start}.family-message{font-size:25px;max-width:340px}.family-copy p{font-size:14px}.model-toolbar{bottom:35px}.model-caption{bottom:6px}}
+</style><style>
+/* Softer fabric-to-background transition, with a long feather at the hem. */
+.hero>.family-moment img{mask-image:linear-gradient(to bottom,#000 0%,#000 37%,rgba(0,0,0,.98) 44%,rgba(0,0,0,.90) 51%,rgba(0,0,0,.73) 59%,rgba(0,0,0,.49) 68%,rgba(0,0,0,.25) 77%,rgba(0,0,0,.08) 87%,transparent 98%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 37%,rgba(0,0,0,.98) 44%,rgba(0,0,0,.90) 51%,rgba(0,0,0,.73) 59%,rgba(0,0,0,.49) 68%,rgba(0,0,0,.25) 77%,rgba(0,0,0,.08) 87%,transparent 98%)}
+@media(max-width:760px){.hero>.family-moment img{mask-image:linear-gradient(to bottom,#000 0%,#000 35%,rgba(0,0,0,.97) 44%,rgba(0,0,0,.83) 54%,rgba(0,0,0,.59) 65%,rgba(0,0,0,.30) 77%,rgba(0,0,0,.08) 89%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 35%,rgba(0,0,0,.97) 44%,rgba(0,0,0,.83) 54%,rgba(0,0,0,.59) 65%,rgba(0,0,0,.30) 77%,rgba(0,0,0,.08) 89%,transparent 100%)}}
+</style>
+<style id="hebrew-typography-v9">
+/* Scoped Hebrew typography keeps the English display treatment intact. */
+html:lang(he) body{font-family:'Heebo','Segoe UI',Arial,sans-serif;line-height:1.8}
+html:lang(he) h1,html:lang(he) h2,html:lang(he) h3,html:lang(he) h4,html:lang(he) .family-message{font-family:'Rubik','Heebo',Arial,sans-serif;font-weight:600;letter-spacing:normal;line-height:1.3;text-wrap:balance}
+html:lang(he) .hero h1{font-family:'Rubik','Heebo',Arial,sans-serif;font-weight:600;font-size:clamp(44px,4.5vw,72px);line-height:1.23;letter-spacing:normal}
+.hero-headline,.hero-subheadline{display:block}
+.hero-subheadline{margin-top:.22em;font-size:.76em;font-weight:400;line-height:1.3}
+html:lang(he) .hero-subheadline{font-weight:500}
+html:lang(he) h2{font-size:clamp(29px,3.3vw,48px);margin-bottom:1.3rem}
+html:lang(he) h3{margin-bottom:.8rem}
+html:lang(he) p{line-height:1.85;text-wrap:pretty}
+html:lang(he) .hero .tag,html:lang(he) .app-brand,html:lang(he) .model-caption{letter-spacing:normal}
+html:lang(he) .family-message{line-height:1.45}
+html:lang(he) .handset{font-family:'Heebo','Segoe UI',Arial,sans-serif}
+html:lang(he) .handset h3{letter-spacing:normal;line-height:1.35}
+html:lang(he) button,html:lang(he) .button,html:lang(he) input,html:lang(he) select,html:lang(he) textarea{font-family:'Heebo','Segoe UI',Arial,sans-serif;letter-spacing:normal;line-height:1.5}
+html:lang(he) summary,html:lang(he) label{line-height:1.7}
+html:lang(he) label{gap:8px}
+html:lang(he) summary{padding-inline-end:.25em}
+html:lang(he) .metric{font-variant-numeric:tabular-nums;line-height:1.3}
+@media(max-width:760px){html:lang(he) .hero h1{font-size:clamp(34px,8.4vw,54px);line-height:1.25}html:lang(he) .hero-subheadline{font-size:.78em;margin-top:.3em}html:lang(he) h2{font-size:clamp(28px,7.2vw,38px);line-height:1.3}html:lang(he) .hero .tag{font-size:11px;line-height:1.8}html:lang(he) .family-message{font-size:23px}}
+</style>
+<link rel="icon" type="image/svg+xml" href="medbridge-icon.svg">
+<style>
+.brand-logo{display:block;width:238px;height:auto;max-width:100%;flex-shrink:0}header>.brand-logo{width:222px}footer{display:flex;align-items:center;flex-wrap:wrap;gap:20px}footer>.brand-logo{width:206px}.app-brand .app-icon{background:transparent;box-shadow:none;border-radius:0;width:35px;height:35px}.app-icon img{display:block;width:100%;height:100%}@media(max-width:760px){header>.brand-logo{width:188px}footer>.brand-logo{width:190px}}
+</style>
+<style>
+/* Hebrew header: logo at the right edge, navigation centered independently. */
+html[dir=rtl] header{display:grid;grid-template-columns:222px minmax(0,1fr) 222px;padding-inline:clamp(16px,2vw,32px);gap:16px}
+html[dir=rtl] header>.brand-logo{justify-self:start}
+html[dir=rtl] header>nav{justify-content:center;width:100%;order:0}
+html[dir=rtl] header>#language{justify-self:end}
+@media(max-width:980px){html[dir=rtl] header{grid-template-columns:minmax(0,1fr) auto;gap:10px}html[dir=rtl] header>nav{grid-column:1/-1;grid-row:2}html[dir=rtl] header>#language{grid-column:2;grid-row:1}}
+</style>
+</head>
+<body>
+<header><img class="brand-logo" src="medbridge-logo.svg" alt="MedBRIDGE — Care. Connected." width="730" height="180"><nav aria-label="Sections"></nav><button id="language" type="button">עברית</button></header>
+<main>
+<section class="hero">
+<div><p class="tag">קופסת תרופות שבועית חכמה בפיתוח</p><h1><span class="hero-headline" data-en="More independence at home.">יותר עצמאות בבית.</span><span class="hero-subheadline" data-en="Keep family informed.">עדכון למשפחה כשצריך.</span></h1></div>
+<div class="family-moment" aria-hidden="true"><img src="family-cutout.png" alt="אם ובת מתחבקות" data-family-photo></div><aside class="hero-family"><div class="family-copy"><span class="family-message" data-en="A little more independence. A little closer together.">קצת יותר עצמאות. הרבה יותר קרוב ללב.</span><p>אנחנו מפתחים מארגן תרופות שבועי שנועד להקל על ההתמצאות במגירת היום ולאפשר עדכונים למשפחה. אנחנו מחפשים שותפים לבדיקת השימושיות ותהליך המילוי.</p><a class="button" href="#contact" data-topic="הדגמה">בקשו הדגמה לארגון שלכם</a></div></aside>
+<div class="scene" role="group" aria-label="תמונת קונספט של קופסת תרופות עם מכסה פתוח, ולצידה המחשה של עדכון בטלפון">
+<img class="people" src="family-cutout.png" alt="" aria-hidden="true">
+<div class="box" aria-hidden="true"><div class="drawer">ראשון</div><div class="drawer open">שני<span class="slots">יום / לילה</span></div><div class="drawer">שלישי</div><div class="drawer">רביעי</div><div class="drawer">חמישי</div><div class="drawer">שישי</div><div class="drawer">שבת</div></div>
+<svg class="product-photo" viewBox="1050 540 570 340" aria-hidden="true"><image href="product-photo.jpeg" width="1671" height="941"/></svg>
+<div class="phone" aria-hidden="true"><small>MedBRIDGE · הדמיה</small><strong>מגירת יום שני נפתחה</strong></div>
+</div>
+</section>
+<section><h2>איך זה עובד</h2><div class="grid">
+<article class="card"><svg class="illustration" viewBox="0 0 240 120" aria-hidden="true"><path fill="#ae94ce" d="M42 65h156v22l-20 16H22V81z"/><path fill="#e2cef9" d="M42 42h156l-20 39H22z"/><path stroke="#9677bb" stroke-width="2" d="M62 42 42 81m42-39L64 81m42-39L86 81m42-39-20 39m42-39-20 39m42-39-20 39"/><path fill="#77549c" d="M64 81h22v22l-10 8H54V89z"/></svg><p class="num">01</p><h3>מגירה לכל יום</h3><p>שבע מגירות מראשון עד שבת. לפי התכנון, רק מגירת היום תוכל להיפתח.</p></article>
+<article class="card"><svg class="illustration" viewBox="0 0 240 120" aria-hidden="true"><rect x="36" y="24" width="168" height="76" rx="18" fill="#b99cd8"/><rect x="43" y="29" width="92" height="59" rx="12" fill="#fff0c6"/><rect x="117" y="29" width="80" height="59" rx="12" fill="#ded0f8"/><circle cx="81" cy="58" r="13" fill="#e9a64c"/><path fill="#7354a0" d="M160 43a16 16 0 1 0 15 23 15 15 0 0 1-15-23z"/></svg><p class="num">02</p><h3>יום ולילה</h3><p>בכל מגירה שני תאים ברורים, לסידור התרופות לפי לוח התרופות הקיים.</p></article>
+<article class="card"><svg class="illustration" viewBox="0 0 240 120" aria-hidden="true"><rect x="82" y="9" width="76" height="102" rx="14" fill="#61458b"/><rect x="88" y="15" width="64" height="90" rx="10" fill="#fff"/><rect x="61" y="41" width="118" height="42" rx="12" fill="#dac4f6"/><circle cx="83" cy="62" r="9" fill="#61458b"/><path d="M102 56h58m-58 12h38" stroke="#61458b" stroke-width="3" stroke-linecap="round"/></svg><p class="num">03</p><h3>עדכון למשפחה</h3><p>האפליקציה המתוכננת תציג רשימת תרופות והיסטוריית אירועים, ותתריע אם המגירה טרם נפתחה בשעה שנקבעה.</p></article>
+</div>
+<div class="model-demo">
+<h3 id="model-title">נסו את ⁦MedBRIDGE⁩</h3>
+<p data-en="Choose a day and open its drawer. That’s all.">בחרו יום ופתחו את המגירה שלו. זה הכול.</p>
+<div class="try-days" role="group" aria-label="בחירת יום בהדמיה"><button type="button" data-try-day="0"></button><button type="button" data-try-day="1"></button><button type="button" data-try-day="2"></button><button type="button" data-try-day="3"></button><button type="button" data-try-day="4"></button><button type="button" data-try-day="5"></button><button type="button" data-try-day="6"></button></div>
+<div class="try-scene" role="group" aria-label="מודל מוצר אינטראקטיבי"></div>
+<div class="try-simple-controls"><button type="button" id="try-open"></button><output id="try-status" aria-live="polite"></output></div>
+<p class="try-note" data-en="Product concept in development. Opening a drawer does not confirm that medication was swallowed.">הדמיית מוצר בפיתוח. פתיחת מגירה אינה אישור לבליעת תרופה.</p>
+</div></section>
+<section class="story"><h2>כשהמגירה נשארת סגורה, יש למי לפנות</h2><p>בתרחיש ההדגמה מגיעה שעת הערב והמגירה עדיין סגורה. לפי התכנון, בן משפחה יקבל התראה ויוכל להתקשר לבדוק אם הכול בסדר.</p>
+<div class="demo-layout"><div>
+<svg class="illustration" viewBox="0 0 320 120" aria-hidden="true"><path d="M30 54l30-24h139l-30 24z" fill="#d8bdf5"/><path d="M30 54h139v39H30z" fill="#ae8ad7"/><path d="M169 54l30-24v39l-30 24z" fill="#7955a8"/><path d="M47 64h22m13 0h22m13 0h22" stroke="#fff" stroke-width="5"/><path d="M198 75h39" stroke="#7955a8" stroke-width="3" stroke-dasharray="4 5"/><rect x="237" y="17" width="51" height="92" rx="10" fill="#533779"/><rect x="242" y="23" width="41" height="79" rx="7" fill="#fff"/><rect x="247" y="49" width="31" height="20" rx="5" fill="#d8bdf5"/></svg>
+<h3 id="demo-title">נסו את ההדגמה</h3><div class="controls" id="demo-controls"><button type="button">נפתחה בזמן</button><button type="button">עדיין סגורה</button><button type="button">שינוי במשקל</button></div>
+<div class="product-details"><h3>מה מתוכנן בקופסה ?</h3><p>ממלאים מראש שבע מגירות, אחת לכל יום, עם תא יום ותא לילה בכל מגירה. לפי התכנון, המגירות של יתר השבוע נשארות נעולות. עדכון הפתיחה וההתראה על איחור מיועדים להופיע בהיסטוריית האירועים.</p></div>
+<details open><summary>מה משמעות אירועי החיישנים ?</summary><p>בהדגמה מוצגים אירועי פתיחת מגירה ושינוי משקל. אירועים אלה אינם מאשרים שהתרופה נבלעה. יכולות החישה, הנעילה וההתראות נמצאות בתכנון ובבדיקה.</p></details>
+</div><div class="handset" data-state="0"><div class="iphone-screen"><div class="iphone-status" aria-hidden="true"><span>9:41</span><span class="iphone-island"></span><span class="iphone-indicators"><i class="iphone-signal"></i><i class="iphone-battery"></i></span></div><div class="iphone-content"><div class="app-brand"><span class="app-icon" aria-hidden="true"><img src="medbridge-icon.svg" alt="" width="35" height="35"></span><small dir="ltr">MedBRIDGE</small></div><h3>מעקב משפחתי</h3><p id="demo-date">יום שני · מנת ערב</p><output id="demo-event" aria-live="polite"></output><details><summary>רשימת תרופות לדוגמה</summary><p>תא יום · תרופה א׳<br><span>תא לילה · תרופה ב׳</span></p></details><details open><summary>היסטוריית אירועים</summary><p id="demo-history"></p></details></div><div class="iphone-home" aria-hidden="true"></div></div></div></div></section>
+<section class="partners"><h2>בחנו איך MedBRIDGE יכול להשתלב בארגון שלכם</h2><div class="grid">
+<article class="card"><h3>בתי חולים</h3><p>פיילוט סביב השחרור הביתה יכול לבחון אם המטופלים והמשפחות מצליחים להכניס את הקופסה לשגרה.</p></article>
+<article class="card"><h3>קופות חולים</h3><p>פיילוט בקהילה יכול למדוד שימוש לאורך זמן וכמה התראות הובילו לבירור עם המשפחה.</p></article>
+<article class="card"><h3>בתי מרקחת ורשתות פארם</h3><p>העריכו מחזור קמעונאי בתרחיש לדוגמה לפי מחיר ומספר יחידות.</p><details><summary>פתחו מחשבון מחזור קמעונאי</summary><label>מחיר קמעונאי לדוגמה ליחידה בש״ח<input id="price" type="number" min="0" step=".01" value="590"></label><label>יחידות בחודש<input id="units" type="number" min="0" step="1" value="100"></label><output id="total" aria-live="polite"></output><small>590 ₪ הם הנחת מחיר למכשיר כולל מע״מ במודל, לא מחירון. המחשבון מציג מכירות מכשירים בלבד, ללא מנויים. זהו מחזור קמעונאי כולל מע״מ, לא הכנסות MedBRIDGE או רווח; מרווח מפיץ לא הופחת.</small></details></article>
+</div></section>
+<section class="investors">
+<h2>מכשיר אחד. שירות מתמשך. פוטנציאל לצמיחה.</h2>
+<p class="investor-intro">MedBRIDGE נבנית סביב מודל של מכשיר ושירות למשפחה, עם פוטנציאל להכנסה חוזרת ולהתרחבות. בתרחיש של 20,000 פעילים משלמים בממוצע, המודל מציג 13.36 מיליון ₪ הכנסות שנתיות ועודף תפעולי מחושב של 1.52 מיליון ₪. אלו תוצאות תרחיש לפי הנחות מ־11.11.2026, לא ביצועים בפועל או תחזית מאומתת.</p>
+<div class="business-model"><h3 data-en="Recurring revenue as a growth driver">הכנסה חוזרת כמנוע צמיחה</h3><p data-en="ILS 500 per device + ILS 39 per month, excluding VAT. Illustrative model inputs, not an approved price list or evidence of willingness to pay. No pharmacy distribution agreement is assumed.">500 ₪ למכשיר + 39 ₪ לחודש, לפני מע״מ. הנחות חישוב, לא מחירון מאושר או הוכחת נכונות לשלם. המודל אינו מניח הסכם הפצה עם רשת פארם.</p><p data-en="In the scale scenario, subscriptions account for ILS 9.36 million a year — approximately 70% of modeled revenue. This illustrates the recurring-revenue potential; customer retention and demand still require validation.">בתרחיש קנה המידה, המנויים מהווים 9.36 מיליון ₪ בשנה — כ־70% מההכנסות במודל. זהו ביטוי לפוטנציאל ההכנסה החוזרת; שימור הלקוחות והביקוש עדיין דורשים אימות.</p></div>
+<div class="controls financial-presets"><button type="button" data-preset="0" data-en="Explore · 1,000 active">בחינה · 1,000 פעילים</button><button type="button" data-preset="1" data-en="Expand · 5,000 active">התרחבות · 5,000 פעילים</button><button type="button" data-preset="2" data-en="Scale · 20,000 active">קנה מידה · 20,000 פעילים</button></div>
+<div class="grid" id="scenario"><label>פעילים משלמים בממוצע בשנה<input type="number" min="0" max="1000000" step="1" value="20000"></label><label>לקוחות חדשים בשנה<input type="number" min="0" max="1000000" step="1" value="8000"></label><label>הוצאות קבועות שנתיות בש״ח<input type="number" min="0" max="100000000" step="1" value="4000000"></label></div>
+<div class="grid">
+<div class="card"><output class="metric" dir="ltr"></output><span class="metric-label">הכנסות שנתיות במודל</span></div>
+<div class="card"><output class="metric" dir="ltr"></output><span class="metric-label">הכנסות שנתיות ממנויים במודל</span></div>
+<div class="card"><output class="metric" dir="ltr"></output><span class="metric-label" id="operating-label">עודף תפעולי מחושב</span></div>
+</div>
+<p id="recurring-revenue" aria-live="polite"></p>
+<p class="investor-note">הדרך לבניית הערך: לבדוק שימושיות ותהליך מילוי, לאמת נכונות לשלם ועלויות, ואז לבחון התרחבות. התוצאות תלויות בהנחות ואינן הבטחת רווח או תשואה. התרחישים עצמאיים ואינם מסלול צמיחה שהוכח.</p>
+<details class="financial-assumptions"><summary data-en="Assumptions, calculation and limits">הנחות, דרך החישוב ומגבלות</summary>
+<p data-en="Annual revenue = new customers × ILS 500 + average paying active users × 12 × ILS 39. Annual recurring revenue in this view uses the average active base; it is not exit ARR. No retention, churn or customer lifetime value has been validated.">הכנסה שנתית = לקוחות חדשים × 500 ₪ + פעילים משלמים בממוצע × 12 × 39 ₪. ההכנסה החוזרת כאן מבוססת על ממוצע הפעילים בשנה, ואינה ARR לפי קצב סוף שנה. שימור, נטישה וערך לקוח לאורך זמן טרם אומתו.</p>
+<p data-en="Variable costs: ILS 320 hardware + ILS 40 installation + ILS 200 customer acquisition per new customer, plus ILS 14 service per active user per month. These are estimates, not supplier quotes or measured operating costs. Contribution after these costs is not gross profit under accounting standards.">עלויות משתנות: 320 ₪ חומרה + 40 ₪ התקנה + 200 ₪ רכישת לקוח חדש, ועוד 14 ₪ שירות לחודש לכל פעיל. אלו אומדנים, לא הצעות ספק או עלויות תפעול שנמדדו. התרומה לאחר עלויות אלו אינה רווח גולמי לפי תקינה חשבונאית.</p>
+<p data-en="Operating result = revenue − variable costs − fixed costs. Cash also deducts capital expenditure (ILS 100,000 / 200,000 / 500,000 by preset), two months of hardware inventory and 45 days of receivables, starting from zero working capital with no supplier credit. All figures exclude VAT, tax, financing and depreciation; they are not audited financial statements.">תוצאה תפעולית = הכנסות פחות עלויות משתנות ופחות הוצאות קבועות. מהתזרים מופחתים גם השקעה בציוד (100 / 200 / 500 אלף ₪ לפי התרחיש שנבחר), מלאי חומרה לחודשיים וחייבים ל־45 יום, מנקודת פתיחה של אפס הון חוזר וללא אשראי ספקים. כל הסכומים ללא מע״מ, מס, מימון ופחת; אלו אינם דוחות כספיים מבוקרים.</p>
+<p data-en="The mid-size preset loses ILS 1.68 million operationally. Its break-even calculation requires about 10,600 average paying active users while keeping 3,000 new customers and ILS 3 million fixed costs unchanged. This is a conditional calculation, not a customer acquisition target supported by evidence.">בתרחיש הבינוני מתקבל הפסד תפעולי של 1.68 מיליון ₪. חישוב האיזון שלו דורש כ־10,600 פעילים משלמים בממוצע, בהנחה שנותרים 3,000 לקוחות חדשים ו־3 מיליון ₪ הוצאות קבועות. זהו חישוב מותנה, לא יעד גיוס לקוחות שהוכח.</p>
+</details>
+</section>
+<section class="contact" id="contact"><h2>בואו נדבר על הצעד הבא</h2><p>המוצר בפיתוח. אנחנו מחפשים שותפים לבדיקת השימושיות ותהליך המילוי של מארגן התרופות השבועי.</p>
+<div class="actions"><a class="button" href="#inquiry" data-topic="הדגמה">בקשו הדגמה</a><a class="button" href="#inquiry" data-topic="פיילוט">הביעו עניין בפיילוט</a><a class="button" href="#inquiry" data-topic="שיתוף פעולה">דברו איתנו על שיתוף פעולה</a></div>
+<p class="form-note">הטופס פותח טיוטה בתוכנת המייל שלכם; הוא אינו שולח פנייה מהאתר.</p>
+<form id="inquiry"><label>סוג הפנייה<select id="topic"><option>הדגמה</option><option>פיילוט</option><option>שיתוף פעולה</option></select></label><label>שם מלא<input id="name" autocomplete="name" required></label><label>שם הארגון<input id="org" autocomplete="organization" required></label><label>מה תרצו לשתף ?<textarea id="message" rows="3"></textarea></label><div><button>פתחו הודעה במייל</button></div></form>
+</section>
+</main>
+<footer><img class="brand-logo" src="medbridge-logo.svg" alt="MedBRIDGE — Care. Connected." width="730" height="180"> <a href="mailto:danielfo721@gmail.com" dir="ltr">danielfo721@gmail.com</a></footer>
+<script>
+const topic = document.getElementById('topic');
+document.querySelectorAll('[data-topic]').forEach(link => {
+  link.addEventListener('click', () => { topic.value = link.dataset.topic; });
+});
+const price = document.getElementById('price');
+const units = document.getElementById('units');
+const total = document.getElementById('total');
+function calculate() {
+  const english = document.documentElement.lang === 'en';
+  const shekels = new Intl.NumberFormat(english ? 'en-IL' : 'he-IL', { style: 'currency', currency: 'ILS' });
+  const amount = price.valueAsNumber * units.valueAsNumber;
+  total.textContent = price.validity.valid && units.validity.valid && Number.isFinite(amount)
+    ? shekels.format(amount) + (english ? ' per month' : ' בחודש')
+    : (english ? 'Enter a valid price and a whole number of units.' : 'הזינו מחיר תקין ומספר יחידות שלם.');
+}
+price.addEventListener('input', calculate);
+units.addEventListener('input', calculate);
+calculate();
+document.getElementById('inquiry').addEventListener('submit', event => {
+  event.preventDefault();
+  const english = document.documentElement.lang === 'en';
+  const subject = encodeURIComponent('MedBRIDGE | ' + topic.selectedOptions[0].textContent);
+  const body = encodeURIComponent([
+    (english ? 'Name: ' : 'שם: ') + document.getElementById('name').value,
+    (english ? 'Organization: ' : 'ארגון: ') + document.getElementById('org').value,
+    '',
+    document.getElementById('message').value
+  ].join('\r\n'));
+  window.location.href = 'mailto:danielfo721@gmail.com?subject=' + subject + '&body=' + body;
+});
+</script>
+<script>
+const panels = [...document.querySelectorAll('main > section')];
+const menu = document.querySelector('nav');
+const language = document.getElementById('language');
+[...topic.options].forEach(option => { option.value = option.textContent; });
+const navigation = [
+  ['Home','ראשי'], ['How it works','איך זה עובד'], ['For families','למשפחות'],
+  ['For organizations','לארגונים'], ['Investors','למשקיעים'], ['Contact','יצירת קשר']
+];
+const translations = [
+  ['.tag','Smart weekly pill organizer in development'],
+  ['.hero p:not(.tag)','We are developing a weekly medication organizer designed to make the day’s drawer easier to identify and keep family members informed. We are seeking partners to evaluate usability and the filling workflow.'],
+  ['.hero .button','Request a demo for your organization'],
+  ['.drawer:not(.open)','Sun','Tue','Wed','Thu','Fri','Sat'],
+  ['.slots','Day / Night'],
+  ['.phone small','MedBRIDGE · Concept'],
+  ['.phone strong','Monday drawer opened'],
+  ['main > section > h2','How it works','When a drawer stays closed, family can check in','Explore how MedBRIDGE could fit your organization','One device. Ongoing service. Room to grow.','Let’s talk about the next step'],
+  ['.investor-intro','MedBRIDGE is being developed around a device and family service, with potential for recurring revenue and expansion. At 20,000 average paying active users, the model shows ILS 13.36 million annual revenue and ILS 1.52 million calculated operating surplus. These are scenario results using assumptions dated 11 November 2026, not actual performance or a validated forecast.'],
+  ['#scenario label','Average paying active users during the year','New customers during the year','Annual fixed costs (ILS)'],
+  ['.metric-label','Modeled annual revenue','Modeled annual subscription revenue','Calculated operating surplus'],
+  ['.investor-note','The value-building path: evaluate usability and filling, validate willingness to pay and costs, then assess expansion. Results depend on assumptions and do not promise profit or returns. The scenarios are independent, not a proven growth path.'],
+  ['#demo-title','Try the demo'],
+    ['#model-title','Try MedBRIDGE'],
+      ['#demo-controls button','Opened on time','Still closed','Weight change'],
+  ['.product-details h3','What’s planned for the organizer?'],
+  ['.product-details p','Fill seven daily drawers ahead of time, each with a day and night compartment. The other days’ drawers are designed to stay locked. Opening updates and late alerts are planned to appear in the event history.'],
+  ['.handset h3','Family overview'],
+  ['#demo-date','Monday · Evening dose'],
+  ['.handset summary','Sample medication list','Event history'],
+  ['.handset details:first-of-type p','Day compartment · Medication A'],
+  ['.handset details:first-of-type p br + span','Night compartment · Medication B'],
+  ['.card h3','One drawer per day','Day and night','Family updates','Hospitals','Health plans','Pharmacies and pharmacy chains'],
+  ['.card p:not(.num)','Seven drawers, Sunday through Saturday. The concept allows only the current day’s drawer to open.','Separate day and night compartments hold medication according to the existing schedule.','The planned app shows the medication list and event history and alerts family if a drawer has yet to open by the scheduled time.','A hospital discharge pilot could explore whether patients and families can make the organizer part of their routine at home.','A community pilot could measure ongoing use and how often alerts lead to a family check-in.','Estimate illustrative retail sales from price and unit volume.'],
+  ['.story > p','In this demo scenario, it is time for the evening dose and the drawer is still closed. The planned notification would allow a family member to call and check in.'],
+  ['.demo-layout > div:first-child summary','What do sensor events mean?'],
+  ['.demo-layout > div:first-child details p','The demo shows drawer-opening and weight-change events. These events do not confirm that medication was swallowed. Sensing, locking and notification features are being designed and evaluated.'],
+  ['.partners summary','Open the retail sales calculator'],
+  ['.partners label','Example retail price per unit (ILS)','Units per month'],
+  ['.partners small','ILS 590 is an illustrative device price including VAT, not a price list. This calculator covers device sales only, excluding subscriptions. It shows retail sales including VAT, not MedBRIDGE revenue or profit; distributor margin has not been deducted.'],
+  ['.contact > p:not(.form-note)','The product is in development. We are seeking partners to evaluate usability and the filling workflow of the weekly medication organizer.'],
+  ['.actions a','Request a demo','Register interest in a pilot','Discuss a partnership'],
+  ['.form-note','This form opens a draft in your email app; it does not send an inquiry from the website.'],
+  ['form label','Inquiry type','Full name','Organization','What would you like to share?'],
+  ['option','Demo','Pilot','Partnership'],
+  ['form button','Open email draft']
+];
+document.querySelectorAll('[data-en]').forEach(element => translations.push(['#' + (element.id ||= 'financial-copy-' + translations.length), element.dataset.en]));
+const copy = translations.flatMap(([selector, ...english]) =>
+  [...document.querySelectorAll(selector)].map((element, index) => {
+    const node = element.firstChild;
+    return { node, hebrew: node.nodeValue, english: english[index] };
+  })
+);
+const drawerDay = document.querySelector('.open').firstChild;
+const scene = document.querySelector('.scene');
+const sceneHebrew = scene.getAttribute('aria-label');
+const scenarioInputs = [...document.querySelectorAll('#scenario input')];
+const metrics = [...document.querySelectorAll('.metric')];
+const demoButtons = [...document.querySelectorAll('#demo-controls button')];
+const demoEvents = [
+  ['20:00 · Monday drawer opened','20:00 · מגירת יום שני נפתחה'],
+  ['20:30 · Monday drawer still closed','20:30 · מגירת יום שני עדיין סגורה'],
+  ['20:02 · Decrease in compartment weight detected','20:02 · זוהתה ירידה במשקל התא']
+];
+let demo = 0;
+function updateDemo() {
+  document.querySelector('.handset').dataset.state = String(demo);
+  const english = document.documentElement.lang === 'en';
+  const event = demoEvents[demo][english ? 0 : 1];
+  document.getElementById('demo-event').textContent = event;
+  document.getElementById('demo-history').textContent = demo === 2
+    ? demoEvents[0][english ? 0 : 1] + ' · ' + event
+    : event;
+  demoButtons.forEach((button, index) => button.setAttribute('aria-pressed', index === demo));
+}
+const financialPresets = [{active:1000,newCustomers:600,fixed:2400000,capex:100000},{active:5000,newCustomers:3000,fixed:3000000,capex:200000},{active:20000,newCustomers:8000,fixed:4000000,capex:500000}];
+let financialPreset = 2;
+document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
+  financialPreset = Number(button.dataset.preset);
+  const p = financialPresets[financialPreset];
+  [p.active,p.newCustomers,p.fixed].forEach((value,index) => scenarioInputs[index].value = value);
+  updateScenario();
+}));
+function updateScenario() {
+  const english = document.documentElement.lang === 'en';
+  const currency = new Intl.NumberFormat(english ? 'en-IL' : 'he-IL', {style:'currency',currency:'ILS',maximumFractionDigits:0});
+  const [active,newCustomers,fixed] = scenarioInputs.map(input => input.valueAsNumber);
+  const valid = scenarioInputs.every(input => input.validity.valid && Number.isFinite(input.valueAsNumber));
+  const recurring = active * 12 * 39;
+  const revenue = newCustomers * 500 + recurring;
+  const operating = revenue - newCustomers * (320 + 40 + 200) - active * 12 * 14 - fixed;
+  const cash = operating - financialPresets[financialPreset].capex - newCustomers * 320 * 2 / 12 - revenue * 45 / 365;
+  [revenue,recurring,operating].forEach((value,index) => metrics[index].textContent = valid ? currency.format(value) : '—');
+  document.getElementById('operating-label').textContent = valid && operating >= 0
+    ? (english ? 'Calculated operating surplus' : 'עודף תפעולי מחושב')
+    : (english ? 'Calculated operating result' : 'תוצאה תפעולית מחושבת');
+  document.getElementById('recurring-revenue').textContent = valid
+    ? (cash < 0
+      ? (english ? 'Additional annual financing needed in this scenario: ' : 'צורך במימון נוסף לשנה בתרחיש: ') + currency.format(-cash) + (english ? '. Funding covers the modeled cash shortfall, including equipment, inventory and the wait for customer payments. It is not operating profit.' : '. המימון נועד לכסות את הפער התזרימי במודל, הכולל ציוד, מלאי והמתנה לתשלומי לקוחות. הסכום אינו רווח תפעולי.')
+      : (english ? 'Modeled annual cash remaining before financing: ' : 'יתרת מזומן שנתית במודל לפני מימון: ') + currency.format(cash))
+    : (english ? 'Enter valid non-negative values; customer counts must be whole numbers.' : 'הזינו ערכים תקינים ולא שליליים; מספרי הלקוחות חייבים להיות שלמים.');
+  document.querySelectorAll('[data-preset]').forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.preset) === financialPreset));
+}
+demoButtons.forEach((button, index) => button.addEventListener('click', () => { demo = index; updateDemo(); }));
+scenarioInputs.forEach(input => input.addEventListener('input', updateScenario));
+let active = 0;
+const tabs = navigation.map((labels, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.addEventListener('click', () => show(index));
+  menu.append(button);
+  return button;
+});
+function show(index) {
+  active = index;
+  panels.forEach((panel, position) => { panel.hidden = position !== active; });
+  tabs.forEach((tab, position) => tab.setAttribute('aria-pressed', position === active));
+}
+function localize() {
+  const english = document.documentElement.lang === 'en';
+  document.documentElement.dir = english ? 'ltr' : 'rtl';
+  document.title = english ? 'MedBRIDGE | Smart weekly pill organizer' : 'MedBRIDGE | קופסת תרופות שבועית חכמה';
+  language.textContent = english ? 'עברית' : 'English';
+  language.lang = english ? 'he' : 'en';
+  menu.setAttribute('aria-label', english ? 'Sections' : 'חלקי האתר');
+  copy.forEach(item => { item.node.nodeValue = english ? item.english : item.hebrew; });
+  drawerDay.nodeValue = english ? 'Mon' : 'שני';
+  scene.setAttribute('aria-label', english ? 'Interactive MedBRIDGE product concept' : 'הדמיית מוצר אינטראקטיבית של MedBRIDGE');
+  tabs.forEach((tab, index) => { tab.textContent = navigation[index][english ? 0 : 1]; });
+  calculate();
+  updateDemo();
+  updateScenario();
+}
+language.addEventListener('click', () => {
+  document.documentElement.lang = document.documentElement.lang === 'en' ? 'he' : 'en';
+  localize();
+});
+document.querySelectorAll('[data-topic]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    show(panels.indexOf(document.getElementById('contact')));
+    topic.focus();
+  });
+});
+show(0);
+localize();
+</script>
+<script src="hero-standalone.js"></script>
+</body>
+</html>
+
+
+

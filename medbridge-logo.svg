@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="180" viewBox="110 115 730 180" role="img" aria-labelledby="title desc">
+<title id="title">MedBRIDGE — logo concept</title>
+<desc id="desc">An open bridge in sage green with a lavender connection, beside the MedBRIDGE name.</desc>
+
+<g transform="translate(122 128)">
+<path d="M15 114V69C15 36 40 14 71 14S127 36 127 69V114" fill="none" stroke="#315f50" stroke-width="17" stroke-linecap="round"/>
+<path d="M15 78C40 78 48 100 71 100S102 78 127 78" fill="none" stroke="#a296b8" stroke-width="13" stroke-linecap="round"/>
+<circle cx="71" cy="55" r="11" fill="#a296b8"/>
+</g>
+<text x="301" y="224" font-family="Segoe UI,Arial,sans-serif" font-size="76" letter-spacing="-3" fill="#244b40"><tspan font-weight="400">Med</tspan><tspan font-weight="650">BRIDGE</tspan></text>
+<path d="M306 253H821" stroke="#dfe7db" stroke-width="1"/>
+<text x="307" y="282" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="5" fill="#697b70">CARE. CONNECTED.</text>
+</svg>
